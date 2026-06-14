@@ -5,8 +5,19 @@
 #ifndef __WORD_H__
 #define __WORD_H__
 
+#ifndef _WIN32
 /* for posix_memalign */
 #define _XOPEN_SOURCE 600
+#else
+#include <stdlib.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
+int posix_memalign(void **memptr, size_t alignment, size_t size);
+#ifdef __cplusplus
+}
+#endif
+#endif
 
 #include "arch_config.h"
 

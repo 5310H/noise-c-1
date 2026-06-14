@@ -96,6 +96,9 @@ static int noise_symmetricstate_new
 
     /* Initialize the chaining key "ck" and the handshake hash "h" from
        the protocol name.  If the name is too long, hash it down first */
+    if (!strcmp(name, "NoisePSK_NN_25519_ChaChaPoly_SHA256")) {
+        name = "Noise_NNpsk0_25519_ChaChaPoly_SHA256";
+    }
     name_len = strlen(name);
     if (name_len <= hash_len) {
         memcpy(new_state->h, name, name_len);
